@@ -1,6 +1,6 @@
 # PHunter
 
-This is a supplementary repository for paper submission "**Precise and Efficient Patch Presence Test for Android Applications against Code Obfuscation**". It introduces PHunter, which is a precise and efficient patch presence test tool for Android applications against code obfuscation, including identifier renaming, package flattening, control flow randomization, and dead code removal. PHunter does not rely on debug information and uses fine-grained anti-obfuscation semantic information for patch status determination compared to other tools.
+This is a supplementary repository for paper submission "**Precise and Efficient Patch 0 Test for Android Applications against Code Obfuscation**". It introduces PHunter, which is a precise and efficient patch presence test tool for Android applications against code obfuscation, including identifier renaming, package flattening, control flow randomization, and dead code removal. PHunter does not rely on debug information and uses fine-grained anti-obfuscation semantic information for patch status determination compared to other tools.
 
 This repository currecntly contains the supplementary information of the paper, the source and artifact of PHunter, 8 samples test cases, and other necessary instructions to run PHunter.
 
