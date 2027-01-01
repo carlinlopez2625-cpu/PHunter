@@ -61,13 +61,13 @@ public class ParsePatchFiles {
                         else
                             preFile = line.substring(6);
                     } catch (IndexOutOfBoundsException e) {
-                        System.out.println("Exception\t" + line);
+                        logger.warn("Exception\t" + line);
                     }
                 } else if (line.startsWith("+++")) {
                     try {
                         postFile = line.substring(6);
                     } catch (IndexOutOfBoundsException e) {
-                        System.out.println("Exception\t" + line);
+                        logger.warn("Exception\t" + line);
                     }
                     patch = new Patch(command, preFile, postFile);
 //					System.out.println(patch);
@@ -86,13 +86,16 @@ public class ParsePatchFiles {
                 line = rawCommit.get(index++);
 //				System.out.println(size + "\t" + index);
             }
-            if (command != null) {
+            if (command != null && patch != null) {
+                patch.addContent(content);
+                commit.addPatch(patch);
+            } else if (command != null) {
                 patch = new Patch(command, preFile, postFile);
                 patch.addContent(content);
                 commit.addPatch(patch);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("Failed to parse patch file", e);
         }
     }
 
@@ -101,4 +104,3 @@ public class ParsePatchFiles {
         new ParsePatchFiles(patchPath);
     }
 }
-
